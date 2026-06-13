@@ -1,11 +1,15 @@
 :root {
-  color-scheme: dark;
-  --bg: #150f0d;
-  --panel: #211712;
-  --text: #f7f2ea;
-  --muted: rgba(247, 242, 234, 0.7);
-  --line: rgba(247, 242, 234, 0.1);
-  --accent: #d4af37;
+  color-scheme: light;
+  --bg: #fcf8f2;
+  --panel: #fffdf9;
+  --panel-soft: #f2e8dc;
+  --field: #fff8f1;
+  --field-soft: #f7efe6;
+  --text: #603928;
+  --muted: rgba(96, 57, 40, 0.78);
+  --line: rgba(96, 57, 40, 0.14);
+  --accent: #aa6f45;
+  --accent-strong: #6f4128;
 }
 
 * { box-sizing: border-box; }
@@ -15,8 +19,8 @@ body {
   min-height: 100vh;
   font-family: Arial, Helvetica, sans-serif;
   background:
-    radial-gradient(circle at top, rgba(212, 175, 55, 0.16), transparent 32%),
-    linear-gradient(180deg, #1b130f 0%, #120d0b 100%);
+    radial-gradient(circle at top, rgba(170, 111, 69, 0.14), transparent 34%),
+    linear-gradient(180deg, #fffaf5 0%, #f3e9de 100%);
   color: var(--text);
 }
 
@@ -62,6 +66,11 @@ main {
   padding: 52px 0 32px;
 }
 
+.hero-grid {
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.8fr);
+  align-items: start;
+}
+
 .hero h1 {
   margin: 0;
   max-width: 900px;
@@ -98,8 +107,20 @@ main {
 }
 
 .button:hover {
-  border-color: rgba(212, 175, 55, 0.55);
+  border-color: rgba(170, 111, 69, 0.55);
   color: var(--accent);
+}
+
+.button-primary {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: #fff9f3;
+}
+
+.button-primary:hover {
+  color: #fff9f3;
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .grid {
@@ -120,17 +141,25 @@ main {
   border: 1px solid var(--line);
   border-radius: 28px;
   padding: 28px;
-  background: rgba(33, 23, 18, 0.88);
-  backdrop-filter: blur(14px);
+  background: rgba(255, 253, 249, 0.94);
+  box-shadow: 0 18px 50px rgba(96, 57, 40, 0.06);
 }
 
 .panel {
   border: 1px solid var(--line);
   border-radius: 32px;
   padding: 32px;
-  background: rgba(33, 23, 18, 0.88);
-  backdrop-filter: blur(14px);
+  background: rgba(255, 253, 249, 0.96);
+  box-shadow: 0 18px 50px rgba(96, 57, 40, 0.06);
   margin-top: 44px;
+}
+
+.hero-card {
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 28px;
+  background: rgba(255, 253, 249, 0.96);
+  box-shadow: 0 18px 50px rgba(96, 57, 40, 0.06);
 }
 
 .card h2,
@@ -162,7 +191,7 @@ main {
 
 .eyebrow {
   margin: 0 0 14px;
-  color: rgba(247, 242, 234, 0.52);
+  color: rgba(96, 57, 40, 0.56);
   text-transform: uppercase;
   letter-spacing: 0.22em;
   font-size: 0.74rem;
@@ -195,6 +224,7 @@ main {
   font-size: 0.82rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  background: rgba(255, 253, 249, 0.9);
 }
 
 .list-grid {
@@ -208,7 +238,7 @@ main {
   border-radius: 22px;
   padding: 18px;
   color: var(--muted);
-  background: rgba(21, 15, 13, 0.5);
+  background: var(--panel-soft);
   line-height: 1.6;
 }
 
@@ -230,7 +260,7 @@ main {
 
 .field label,
 .field legend {
-  color: rgba(247, 242, 234, 0.82);
+  color: rgba(96, 57, 40, 0.82);
   font-size: 0.86rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -242,7 +272,7 @@ main {
   width: 100%;
   border: 1px solid var(--line);
   border-radius: 18px;
-  background: rgba(15, 10, 8, 0.72);
+  background: var(--field);
   color: var(--text);
   padding: 16px 18px;
   font: inherit;
@@ -252,7 +282,7 @@ main {
 .field input:focus,
 .field textarea:focus,
 .field select:focus {
-  border-color: rgba(212, 175, 55, 0.5);
+  border-color: rgba(170, 111, 69, 0.5);
 }
 
 .option-group {
@@ -274,7 +304,7 @@ main {
   border: 1px solid var(--line);
   border-radius: 18px;
   padding: 14px 16px;
-  background: rgba(15, 10, 8, 0.52);
+  background: var(--field-soft);
   color: var(--muted);
 }
 
@@ -305,15 +335,15 @@ main {
 .form-error {
   grid-column: 1 / -1;
   margin: 0;
-  color: #f6c8c8;
+  color: #9d4d36;
   line-height: 1.7;
 }
 
 .success-box {
-  border: 1px solid rgba(212, 175, 55, 0.28);
+  border: 1px solid rgba(170, 111, 69, 0.24);
   border-radius: 26px;
   padding: 24px;
-  background: rgba(212, 175, 55, 0.08);
+  background: rgba(170, 111, 69, 0.08);
   color: var(--text);
 }
 
@@ -336,6 +366,7 @@ main {
 }
 
 @media (max-width: 900px) {
+  .hero-grid,
   .grid {
     grid-template-columns: 1fr;
   }

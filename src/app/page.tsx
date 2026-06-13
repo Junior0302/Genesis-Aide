@@ -1,5 +1,8 @@
 import ApplicationForm from "./ApplicationForm";
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://aide.genesisconnectstudio.com";
+
 const ecosystemLinks = [
   { label: "Studio", href: process.env.NEXT_PUBLIC_MAIN_SITE_URL ?? "http://localhost:3000/fr" },
   { label: "Academy", href: process.env.NEXT_PUBLIC_GENESIS_ACADEMY_URL ?? "http://localhost:3001/" },
@@ -38,13 +41,34 @@ const paymentInfos = [
   "Coordonnees de facturation si necessaire",
 ];
 
+const servicePacks = [
+  {
+    title: "Visibilite de lancement",
+    text: "Pour poser une premiere presence claire avec logo, page de base, fiche Google Business ou supports simples.",
+  },
+  {
+    title: "Cadre de communication",
+    text: "Pour organiser le message, les priorites, la lisibilite de l'offre et les premiers outils de communication.",
+  },
+  {
+    title: "Fondations digitales",
+    text: "Pour structurer un projet serieux avec site, SEO local, supports et conseils adaptes au niveau reel du porteur.",
+  },
+];
+
+const processSteps = [
+  "Vous decrivez votre situation, vos besoins et vos objectifs via le formulaire.",
+  "Notre equipe etudie votre dossier, votre motivation et la faisabilite de l'accompagnement.",
+  "Si votre projet est retenu, nous vous envoyons un recap clair et un lien de paiement par e-mail.",
+];
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "Genesis Connect • La Premiere Pierre",
   description:
     "Programme d'aide aux entrepreneurs francais pour construire les premieres fondations d'une presence digitale serieuse.",
-  url: "https://aide.example.com",
+  url: siteUrl,
   areaServed: "FR",
   email: "hello@genesisconnectstudio.com",
 };
@@ -65,28 +89,38 @@ export default function HomePage() {
           </div>
         </header>
 
-        <section className="hero">
-          <p className="eyebrow">Genesis Connect • La Premiere Pierre</p>
-          <h1>Le programme d&apos;aide aux entrepreneurs francais.</h1>
-          <p>
-            Derriere chaque entreprise, il y a une histoire. Un projet qui
-            commence souvent dans une chambre, un garage, un salon ou autour
-            d&apos;une simple idee griffonnee sur une feuille.
-          </p>
-          <p>
-            Chez Genesis Connect, nous savons qu&apos;il est parfois difficile de
-            faire les premiers pas. Le manque de budget. Le manque de
-            visibilite. Le manque de connaissances techniques. Les doutes. La
-            peur d&apos;echouer.
-          </p>
-          <div className="actions">
-            <a className="button" href="#programme">
-              Decouvrir le programme
-            </a>
-            <a className="button" href="#candidature">
-              Candidater
-            </a>
+        <section className="hero hero-grid">
+          <div className="stack">
+            <p className="eyebrow">Genesis Connect • La Premiere Pierre</p>
+            <h1>Le programme d&apos;aide aux entrepreneurs francais.</h1>
+            <p>
+              Derriere chaque entreprise, il y a une histoire. Un projet qui
+              commence souvent dans une chambre, un garage, un salon ou autour
+              d&apos;une simple idee griffonnee sur une feuille.
+            </p>
+            <p>
+              Ce site garde l&apos;ADN Genesis dans les couleurs et la typographie,
+              mais avec une base blanche, plus apaisante et plus humaine, pour
+              faire ressentir l&apos;accompagnement plutot que l&apos;univers studio.
+            </p>
+            <div className="actions">
+              <a className="button button-primary" href="#programme">
+                Decouvrir le programme
+              </a>
+              <a className="button" href="#candidature">
+                Candidater
+              </a>
+            </div>
           </div>
+          <aside className="hero-card">
+            <p className="eyebrow">Ce qui est traite ici</p>
+            <h2>Des prestations d&apos;aide organisees et etudiees au cas par cas.</h2>
+            <ul className="list">
+              <li>Aide au lancement d&apos;activite</li>
+              <li>Fondations digitales et visibilite locale</li>
+              <li>Accompagnement humain avant toute decision de paiement</li>
+            </ul>
+          </aside>
         </section>
 
         <section id="programme" className="panel stack">
@@ -107,6 +141,48 @@ export default function HomePage() {
               <span key={item} className="chip">
                 {item}
               </span>
+            ))}
+          </div>
+        </section>
+
+        <section className="grid">
+          {servicePacks.map((item) => (
+            <article key={item.title} className="card">
+              <p className="eyebrow">Prestation d&apos;aide</p>
+              <h2>{item.title}</h2>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </section>
+
+        <section className="panel stack">
+          <div>
+            <p className="eyebrow">Parcours</p>
+            <h2 className="section-title">
+              Un accompagnement organise avant toute validation.
+            </h2>
+          </div>
+          <div className="list-grid">
+            {processSteps.map((item) => (
+              <div key={item} className="list-card">
+                {item}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="panel stack">
+          <div>
+            <p className="eyebrow">Ce que nous pouvons vous apporter</p>
+            <h2 className="section-title">
+              Des fondations digitales utiles, adaptees a votre besoin.
+            </h2>
+          </div>
+          <div className="list-grid">
+            {supportItems.map((item) => (
+              <div key={item} className="list-card">
+                {item}
+              </div>
             ))}
           </div>
         </section>
@@ -140,22 +216,6 @@ export default function HomePage() {
               pour chaque entrepreneur retenu.
             </p>
           </article>
-        </section>
-
-        <section className="panel stack">
-          <div>
-            <p className="eyebrow">Ce que nous pouvons vous apporter</p>
-            <h2 className="section-title">
-              Des fondations digitales utiles, adaptees a votre besoin.
-            </h2>
-          </div>
-          <div className="list-grid">
-            {supportItems.map((item) => (
-              <div key={item} className="list-card">
-                {item}
-              </div>
-            ))}
-          </div>
         </section>
 
         <section className="split">
@@ -225,7 +285,7 @@ export default function HomePage() {
 
         <p className="footer-copy">
           Genesis Connect • La Premiere Pierre est pense comme un site separe
-              pour garder un message clair, humain et fort autour de l&apos;aide aux
+          pour garder un message clair, humain et fort autour de l&apos;aide aux
           entrepreneurs francais.
         </p>
       </div>
