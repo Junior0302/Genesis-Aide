@@ -1,5 +1,11 @@
 import ApplicationForm from "./ApplicationForm";
 
+const ecosystemLinks = [
+  { label: "Studio", href: process.env.NEXT_PUBLIC_MAIN_SITE_URL ?? "http://localhost:3000/fr" },
+  { label: "Academy", href: process.env.NEXT_PUBLIC_GENESIS_ACADEMY_URL ?? "http://localhost:3001/" },
+  { label: "Market", href: process.env.NEXT_PUBLIC_GENESIS_MARKET_URL ?? "http://localhost:3002/" },
+];
+
 const supportItems = [
   "Creation de site internet professionnel",
   "Creation d'identite visuelle",
@@ -23,6 +29,15 @@ const audience = [
   "Porteur d'idee",
 ];
 
+const paymentInfos = [
+  "Nom et prenom du porteur de projet",
+  "Nom de l'entreprise ou du projet",
+  "Adresse e-mail et numero de telephone",
+  "Ville et secteur d'activite",
+  "Besoin retenu et perimetre d'accompagnement",
+  "Coordonnees de facturation si necessaire",
+];
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -42,9 +57,11 @@ export default function HomePage() {
           <div className="logo">Genesis Connect</div>
           <div className="nav-links">
             <span>La Premiere Pierre</span>
-            <span>Aide entrepreneurs</span>
-            <span>France</span>
-            <span>Accompagnement</span>
+            {ecosystemLinks.map((item) => (
+              <a key={item.label} href={item.href}>
+                {item.label}
+              </a>
+            ))}
           </div>
         </header>
 
@@ -160,6 +177,29 @@ export default function HomePage() {
               raisonnablement accompagner sur cette periode.
             </p>
           </article>
+        </section>
+
+        <section className="panel stack">
+          <p className="eyebrow">Validation et paiement</p>
+          <h2 className="section-title">
+            Aucun paiement n&apos;est realise sur le site Aide.
+          </h2>
+          <p className="section-text">
+            Chaque dossier est d&apos;abord etudie par notre equipe. Si votre projet
+            est retenu, un lien de paiement vous est ensuite envoye par e-mail
+            avec le recapitulatif de l&apos;accompagnement valide.
+          </p>
+          <p className="section-text">
+            Avant l&apos;envoi du lien, nous pouvons vous demander de confirmer les
+            informations suivantes afin de cadrer correctement la mission.
+          </p>
+          <div className="list-grid">
+            {paymentInfos.map((item) => (
+              <div key={item} className="list-card">
+                {item}
+              </div>
+            ))}
+          </div>
         </section>
 
         <section className="panel stack">

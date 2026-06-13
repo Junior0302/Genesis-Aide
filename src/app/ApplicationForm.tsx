@@ -1,40 +1,73 @@
 "use client";
 
-import { FormEvent, useState } from "react";
-
-const needs = [
-  "Site internet",
-  "Logo",
-  "Carte de visite",
-  "Referencement SEO",
-  "Google Business",
-  "Formation PDF",
-  "Conseils de lancement",
-  "Accompagnement digital",
-  "Autre",
-];
-
-const existingAssets = [
-  "Logo",
-  "Photos",
-  "Reseaux sociaux",
-  "Nom de domaine",
-  "Aucun element",
-];
-
-const currentStages = [
-  "Projet en preparation",
-  "Entreprise en creation",
-  "Activite recemment lancee",
-  "Entreprise deja active",
-];
+import { FormEvent, useRef, useState } from "react";
+import {
+  APPLICATION_ASSETS,
+  APPLICATION_NEEDS,
+  APPLICATION_STAGES,
+} from "../lib/applicationForm";
 
 export default function ApplicationForm() {
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const startedAtRef = useRef(0);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSubmitted(true);
+    setIsSubmitting(true);
+    setError(null);
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const payload = {
+      fullName: String(formData.get("fullName") ?? ""),
+      phone: String(formData.get("phone") ?? ""),
+      email: String(formData.get("email") ?? ""),
+      city: String(formData.get("city") ?? ""),
+      businessName: String(formData.get("businessName") ?? ""),
+      siret: String(formData.get("siret") ?? ""),
+      creationDate: String(formData.get("creationDate") ?? ""),
+      sector: String(formData.get("sector") ?? ""),
+      activity: String(formData.get("activity") ?? ""),
+      stage: String(formData.get("stage") ?? ""),
+      needs: formData.getAll("needs").map(String),
+      story: String(formData.get("story") ?? ""),
+      assets: formData.getAll("assets").map(String),
+      message: String(formData.get("message") ?? ""),
+      website: String(formData.get("website") ?? ""),
+      startedAt: startedAtRef.current || undefined,
+    };
+
+    try {
+      const response = await fetch("/api/application", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const result = (await response.json()) as {
+        ok?: boolean;
+        error?: string;
+      };
+
+      if (!response.ok || !result.ok) {
+        throw new Error(result.error || "Impossible d'envoyer la candidature.");
+      }
+
+      setSubmitted(true);
+      form.reset();
+    } catch (submitError) {
+      setError(
+        submitError instanceof Error
+          ? submitError.message
+          : "Impossible d'envoyer la candidature."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -74,27 +107,36 @@ export default function ApplicationForm() {
         </div>
       ) : null}
 
-      <form className="form-grid" onSubmit={handleSubmit}>
+      <form
+        className="form-grid"
+        onSubmit={handleSubmit}
+        onFocusCapture={() => {
+          if (!startedAtRef.current) startedAtRef.current = Date.now();
+        }}
+        onPointerDown={() => {
+          if (!startedAtRef.current) startedAtRef.current = Date.now();
+        }}
+      >
         <div className="field">
           <label htmlFor="fullName">Nom et prenom</label>
-          <input id="fullName" name="fullName" type="text" required />
+          <input id="fullName" name="fullName" type="text" autoComplete="name" required />
         </div>
         <div className="field">
           <label htmlFor="phone">Telephone</label>
-          <input id="phone" name="phone" type="tel" required />
+          <input id="phone" name="phone" type="tel" autoComplete="tel" required />
         </div>
         <div className="field">
           <label htmlFor="email">Adresse e-mail</label>
-          <input id="email" name="email" type="email" required />
+          <input id="email" name="email" type="email" autoComplete="email" required />
         </div>
         <div className="field">
           <label htmlFor="city">Ville</label>
-          <input id="city" name="city" type="text" required />
+          <input id="city" name="city" type="text" autoComplete="address-level2" required />
         </div>
 
         <div className="field">
           <label htmlFor="businessName">Nom de votre entreprise</label>
-          <input id="businessName" name="businessName" type="text" required />
+          <input id="businessName" name="businessName" type="text" autoComplete="organization" required />
         </div>
         <div className="field">
           <label htmlFor="siret">Numero SIRET (facultatif)</label>
@@ -120,7 +162,7 @@ export default function ApplicationForm() {
             <option value="" disabled>
               Selectionnez votre situation
             </option>
-            {currentStages.map((stage) => (
+            {APPLICATION_STAGES.map((stage) => (
               <option key={stage} value={stage}>
                 {stage}
               </option>
@@ -131,7 +173,7 @@ export default function ApplicationForm() {
         <fieldset className="field field-full option-group">
           <legend>Quels sont vos besoins ?</legend>
           <div className="check-grid">
-            {needs.map((need) => (
+            {APPLICATION_NEEDS.map((need) => (
               <label key={need} className="check-item">
                 <input type="checkbox" name="needs" value={need} />
                 <span>{need}</span>
@@ -154,7 +196,7 @@ export default function ApplicationForm() {
         <fieldset className="field field-full option-group">
           <legend>Disposez-vous deja de certains elements ?</legend>
           <div className="check-grid">
-            {existingAssets.map((asset) => (
+            {APPLICATION_ASSETS.map((asset) => (
               <label key={asset} className="check-item">
                 <input type="checkbox" name="assets" value={asset} />
                 <span>{asset}</span>
@@ -168,9 +210,22 @@ export default function ApplicationForm() {
           <textarea id="message" name="message" rows={5} />
         </div>
 
+        <div className="field field-full honey-field" aria-hidden="true">
+          <label htmlFor="website">Site web</label>
+          <input
+            id="website"
+            name="website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+          />
+        </div>
+
+        {error ? <p className="form-error">{error}</p> : null}
+
         <div className="field field-full submit-row">
-          <button className="button" type="submit">
-            Envoyer ma candidature
+          <button className="button" type="submit" disabled={isSubmitting}>
+            {isSubmitting ? "Envoi en cours" : "Envoyer ma candidature"}
           </button>
         </div>
       </form>

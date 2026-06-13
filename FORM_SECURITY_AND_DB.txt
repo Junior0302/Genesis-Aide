@@ -1,0 +1,48 @@
+GENESIS AIDE - FORMULAIRE SECURISE ET BASE VERCEL
+
+Ce qui est en place
+- Validation serveur stricte sur tous les champs
+- Honeypot cache pour pieger les bots
+- Delai minimum avant soumission pour bloquer les envois automatiques trop rapides
+- Verification de l'origine de la requete
+- Limitation simple par IP et par e-mail
+- Taille maximale de requete acceptee
+- Headers de securite HTTP de base
+- Stockage prepare pour base Postgres Vercel
+
+Variable a configurer sur Vercel
+- POSTGRES_URL
+
+Fichier SQL a executer
+- VERCEL_POSTGRES_SETUP.sql
+
+Route du formulaire
+- POST /api/application
+
+Comportement
+- En developpement sans base configuree : fallback memoire pour tester le flux
+- En production sans base configuree : la route retourne une erreur de configuration
+
+Champs stockes
+- full_name
+- phone
+- email
+- city
+- business_name
+- siret
+- creation_date
+- sector
+- activity
+- stage
+- needs_json
+- story
+- assets_json
+- message
+- submitted_at
+- ip_address
+- user_agent
+- status
+
+Conseil
+- Si tu branches une vraie base Vercel / Neon, garde la meme structure de table
+- Si tu veux, je peux ensuite te faire un backoffice simple pour lire les candidatures
