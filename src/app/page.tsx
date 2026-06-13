@@ -1,3 +1,4 @@
+import Link from "next/link";
 import ApplicationForm from "./ApplicationForm";
 
 const siteUrl =
@@ -288,6 +289,10 @@ export default function HomePage() {
           pour garder un message clair, humain et fort autour de l&apos;aide aux
           entrepreneurs francais.
         </p>
+        <div className="footer-links">
+          <Link href="/mentions-legales">Mentions legales</Link>
+          <Link href="/conditions-generales">Conditions d&apos;utilisation</Link>
+        </div>
       </div>
       <script
         type="application/ld+json"
